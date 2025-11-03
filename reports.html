@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports | Financial Tracker</title>
+  <link rel="stylesheet" href="reports.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>💰 Financial Tracker</h2>
+    <ul>
+      <li onclick="window.location.href='dashboard.html'"><i class="ri-home-line"></i> Dashboard</li>
+      <li class="active"><i class="ri-bar-chart-line"></i> Reports</li>
+      <li onclick="window.location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</li>
+      <li onclick="window.location.href='login.html'"><i class="ri-logout-box-line"></i> Logout</li>
+    </ul>
+
+    <div class="dark-mode-toggle">
+      <label class="switch">
+        <input type="checkbox" id="dark-mode-toggle">
+        <span class="slider"></span>
+      </label>
+      <span>Dark Mode</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Reports</h1>
+      <div class="user-info">
+        <i class="ri-user-line"></i> <span id="usernameDisplay">User</span>
+      </div>
+
+    </div>
+
+    <!-- ✅ SUMMARY CARDS (dynamic IDs added) -->
+    <div class="report-summary">
+      <div class="summary-card">
+        <h3>Total Transactions</h3>
+        <p class="value" id="totalTransactions">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Total Income</h3>
+        <p class="value green" id="totalIncome">₹0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Total Expenses</h3>
+        <p class="value red" id="totalExpenses">₹0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Net Savings</h3>
+        <p class="value blue" id="netSavings">₹0</p>
+      </div>
+    </div>
+
+    <!-- ✅ CHART SECTION -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Monthly Income vs Expenses</h3>
+        <canvas id="monthlyReportChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Expense Categories</h3>
+        <!-- ✅ Correct chart ID -->
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ✅ DYNAMIC TRANSACTIONS TABLE -->
+    <div class="transactions">
+      <h3>Recent Transactions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <!-- ✅ Dynamic content will load here -->
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <style>
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 9999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .toast.success { background: #28a745; }
+      .toast.error { background: #dc3545; }
+  </style>
+
+  <script>
+    function showToast(message, type = "success") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast show " + type;
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+      }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

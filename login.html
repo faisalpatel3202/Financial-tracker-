@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Financial Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <header>
+    <nav>
+      <h1>Financial Tracker</h1>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-container light">
+      <h2>Welcome Back</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit">Log In</button>
+      </form>
+      <p>Don’t have an account? <a href="register.html">Register here</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Financial Tracker System. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <style>
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 9999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .toast.success { background: #28a745; }
+      .toast.error { background: #dc3545; }
+      
+  </style>
+
+  <script>
+    function showToast(message, type = "success") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast show " + type;
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+      }
+  </script>
+
+  <script src="auth.js"></script>
+</body>
+</html>

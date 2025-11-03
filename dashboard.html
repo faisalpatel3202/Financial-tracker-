@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Financial Tracker</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="sidebar">
+    <h2>💰 Financial Tracker</h2>
+    <ul>
+      <li class="active"><i class="ri-home-line"></i> Dashboard</li>
+      <li onclick="window.location.href='reports.html'"><i class="ri-bar-chart-line"></i> Reports</li>
+      <li onclick="window.location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</li>
+      <li id="logoutBtn"><i class="ri-logout-box-line"></i> Logout</li>
+      <li onclick="window.location.href='addTransaction.html'">
+      <i class="ri-add-circle-line"></i> Add Transaction
+      </li>
+    </ul>
+
+    <div class="dark-mode-toggle">
+      <label class="switch">
+        <input type="checkbox" id="dark-mode-toggle">
+        <span class="slider"></span>
+      </label>
+      <span>Dark Mode</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Dashboard</h1>
+      <div class="user-info">
+        <i class="ri-user-line"></i> <span id="usernameDisplay">User</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+       <h3>Total Income</h3>
+       <p id="totalIncome" class="amount green">₹50,000</p>
+      </div>
+      <div class="card">
+       <h3>Total Expenses</h3>
+       <p id="totalExpenses" class="amount red">₹25,000</p>
+      </div>
+      <div class="card">
+       <h3>Current Balance</h3>
+       <p id="currentBalance" class="amount blue">₹25,000</p>
+      </div>
+    </div>
+
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Sales Analytics</h3>
+        <canvas id="salesChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Expense Breakdown</h3>
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <style>
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 9999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .toast.success { background: #28a745; }
+      .toast.error { background: #dc3545; }
+  </style>
+
+  <script>
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast show " + type;
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+  </script>
+
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom JS -->
+  <script src="dashboard.js"></script>
+  
+</body>
+</html>

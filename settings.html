@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | Financial Tracker</title>
+  <link rel="stylesheet" href="settings.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="sidebar">
+    <h2>💰 Financial Tracker</h2>
+    <ul>
+      <li onclick="window.location.href='dashboard.html'"><i class="ri-home-line"></i> Dashboard</li>
+      <li onclick="window.location.href='reports.html'"><i class="ri-bar-chart-line"></i> Reports</li>
+      <li class="active"><i class="ri-settings-3-line"></i> Settings</li>
+
+      <!-- ✅ Added ID for Logout -->
+      <li id="logoutBtn"><i class="ri-logout-box-line"></i> Logout</li>
+    </ul>
+
+    <div class="dark-mode-toggle">
+      <label class="switch">
+        <!-- ✅ Dark Mode Toggle ID is required -->
+        <input type="checkbox" id="dark-mode-toggle">
+        <span class="slider"></span>
+      </label>
+      <span>Dark Mode</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Settings</h1>
+      <div class="user-info">
+        <i class="ri-user-line"></i>
+        <span id="usernameDisplay">User</span>
+      </div>
+    </div>
+
+    <div class="settings-container">
+
+      <!-- ✅ PROFILE SECTION FIXED WITH IDs -->
+      <div class="settings-section">
+        <h3>Profile Information</h3>
+        <form id="profile-form">
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="Full Name">
+
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Email">
+
+          <label>Phone</label>
+          <input type="text" id="phone" placeholder="Phone">
+
+          <!-- ✅ Add ID for Save Button -->
+          <button type="submit" id="saveProfileBtn">Save Changes</button>
+        </form>
+      </div>
+
+      <!-- ✅ PASSWORD SECTION FIXED WITH IDs -->
+      <div class="settings-section">
+        <h3>Change Password</h3>
+        <form id="password-form">
+          <label>Current Password</label>
+          <input type="password" id="currentPass" placeholder="Enter current password" />
+
+          <label>New Password</label>
+          <input type="password" id="newPass" placeholder="Enter new password" />
+
+          <label>Confirm New Password</label>
+          <input type="password" id="confirmPass" placeholder="Confirm new password" />
+
+          <!-- ✅ Add ID -->
+          <button type="submit" id="updatePasswordBtn" class="danger">Update Password</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+  
+  <div id="toast" class="toast"></div>
+
+  <style>
+   .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast.success { background: #28a745; }
+    .toast.error { background: #dc3545; }
+  </style>
+
+  <script>
+    function showToast(message, type = "success") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast show " + type;
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+  </script>
+
+
+  <script src="settings.js"></script>
+</body>
+</html>
